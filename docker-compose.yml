@@ -1,0 +1,41 @@
+services:
+  iris-api:
+    image: iris-exam-api
+    container_name: iris-exam-api
+    ports:
+      - "5001:5001"
+    restart: always
+
+  iris-web:
+    image: iris-exam-web
+    container_name: iris-exam-web
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://localhost:5001/predict
+    depends_on:
+      - iris-api
+    restart: always
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./prometheus.yaml:/etc/prometheus/prometheus.yaml
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=
+    depends_on:
+      - prometheus
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      - ./grafana-provisioning:/etc/grafana/provisioning
+    restart: unless-stopped
+

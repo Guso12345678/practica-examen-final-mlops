@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iris-exam-api-deployment
+  labels:
+    app: iris-exam-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: iris-exam-api
+  template:
+    metadata:
+      labels:
+        app: iris-api-app
+    spec:
+      containers:
+      - name: iris-exam-api
+        image: gcr.io/proyecto-demo/iris-exam-api:latest
+        ports:
+        - name: http
+          containerPort:

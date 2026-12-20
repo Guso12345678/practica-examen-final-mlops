@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iris-exam-web-deployment
+  labels:
+    app: iris-exam-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: iris-exam-web
+  template:
+    metadata:
+      labels:
+        app: iris-exam-web
+    spec:
+      containers:
+      - name: iris-exam-web
+        image: gcr.io/proyecto-demo/iris-exam-web:latest
+        ports:
+        - containerPort: 8501
+        env:
+        - name: API_URL
+          value: http://iris-api-deployment:5001/predict 
