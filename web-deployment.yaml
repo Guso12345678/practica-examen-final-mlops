@@ -16,9 +16,9 @@ spec:
     spec:
       containers:
       - name: iris-exam-web
-        image: gcr.io/proyecto-demo/iris-exam-web:latest
+        image: gcr.io/$PROJECT_ID/iris-exam-web:latest
         ports:
         - containerPort: 8501
         env:
         - name: API_URL
-          value: http://iris-api-deployment:5001/predict 
+          value: http://iris-api-svc:5001/predict 

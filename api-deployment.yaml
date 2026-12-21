@@ -12,11 +12,12 @@ spec:
   template:
     metadata:
       labels:
-        app: iris-api-app
+        app: iris-exam-api
     spec:
       containers:
       - name: iris-exam-api
-        image: gcr.io/proyecto-demo/iris-exam-api:latest
+        image: gcr.io/$PROJECT_ID/iris-exam-api:latest
         ports:
         - name: http
-          containerPort:
+          containerPort: 5001
+#Me faltaba agregar el puerto 5001 en el deployment para que Prometheus pueda hacer el scrape de métricas correctamente.

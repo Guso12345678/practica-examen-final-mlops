@@ -7,4 +7,4 @@ scrape_configs:
       - targets: ["prometheus:9090"]
   - job_name: "iris-api"
     static_configs:
-      - targets: ["localhost:5001"]
+      - targets: ["iris-api:5001"]

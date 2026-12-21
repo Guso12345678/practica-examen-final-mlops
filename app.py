@@ -53,4 +53,4 @@ def predict():
 
 if __name__ == '__main__':
     print("Iniciando API en puerto 5001...")
-    app.run(host='127.0.0.1', port=)
+    app.run(host='0.0.0.0', port=5001, debug=True)

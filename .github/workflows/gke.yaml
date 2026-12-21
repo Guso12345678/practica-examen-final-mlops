@@ -23,7 +23,7 @@ jobs:
           install_components: 'gke-gcloud-auth-plugin'
 
       - name: Get GKE credentials
-        run: gcloud container clusters get-credentials ${{ vars.GKE_CLUSTER }} --zone ${{ vars.GKE_ZON }} --project ${{ vars.GCP_PROJECT_ID }}
+        run: gcloud container clusters get-credentials ${{ vars.GKE_CLUSTER }} --zone ${{ vars.GKE_ZONE }} --project ${{ vars.GCP_PROJECT_ID }}
 
       - name: Install dependencies
         run: |
@@ -48,7 +48,7 @@ jobs:
           image-ref: ${{ env.IMAGE_API }}
           format: 'table'
           exit-code: '1'
-          severity: 'high'
+          severity: 'HIGH'
           
       - name: Push API Docker Image
         run: docker push ${{ env.IMAGE_API }}
@@ -72,11 +72,12 @@ jobs:
           severity: 'HIGH'
 
       - name: Push Web Docker Image
-        run: docker push ${{ env.IMAGE_WEB }}
+        run: docker push ${{ env.IMAGE_WEB }} 
       
       - name: Deploy to GKE
         run: |
           kubectl apply -f api-deployment.yaml
           kubectl apply -f api-service.yaml
           kubectl apply -f web-deployment.yaml
+          kubectl apply -f web-service.yaml
                     
