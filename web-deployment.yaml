@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: iris-exam-web
-        image: gcr.io/$PROJECT_ID/iris-exam-web:latest
+        image: gcr.io/ingenieriamodelos-icai2026/iris-exam-web:latest
         ports:
         - containerPort: 8501
         env:
